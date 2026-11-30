@@ -1,0 +1,28 @@
+/* 小节之间的额外留白
+ * 用法：在正文里两个段落之间单独一行插入
+ *   <div class="scene-break"></div>
+ * 效果：该处段落间距约为普通段落的 1.8 倍，用于区分同一章节内的小节，
+ *       但比 `---` 分隔线轻，不会多出一条横线。
+ * 说明：Markdown 里连续多个空行渲染结果与一个空行完全相同（都只是一个段落间隔），
+ *       所以「比普通段落更大」的间距必须靠元素实现，空行做不到。
+ *
+ * 间距算法：普通段落间距 = --fs-content-base（目前 16px）。
+ * 该元素 height 提供总间距，负 margin 抵消两侧段落原有的 margin，避免叠加。
+ */
+
+.md-text.content > div.scene-break {
+  height: calc(var(--fs-content-base, 16px) * 1.8);
+  /* 抵消上下两个段落各自的 margin，使总间距恰好等于上面的 height */
+  margin: calc(var(--fs-content-base, 16px) * -1) 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  /* 纯占位元素：不参与选中复制，也不作为锚点 */
+  user-select: none;
+  pointer-events: none;
+}
+
+/* 摘要/列表中不启用额外留白，保持紧凑 */
+.md-text.excerpt > div.scene-break {
+  display: none;
+}
