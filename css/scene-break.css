@@ -1,28 +1,29 @@
-/* 小节之间的额外留白
+/* 小节分隔线
  * 用法：在正文里两个段落之间单独一行插入
  *   <div class="scene-break"></div>
- * 效果：该处段落间距约为普通段落的 1.8 倍，用于区分同一章节内的小节，
- *       但比 `---` 分隔线轻，不会多出一条横线。
- * 说明：Markdown 里连续多个空行渲染结果与一个空行完全相同（都只是一个段落间隔），
- *       所以「比普通段落更大」的间距必须靠元素实现，空行做不到。
+ * 效果：渲染为一条居中的短横线，上下留有呼吸空间，用来区分同一章节内的小节。
+ *       比章节之间的 `---`（主题自带 hr，很淡的全宽线）更短、更收敛，
+ *       既能看出分隔，又不会和章节分隔混淆。
  *
- * 间距算法：普通段落间距 = --fs-content-base（目前 16px）。
- * 该元素 height 提供总间距，负 margin 抵消两侧段落原有的 margin，避免叠加。
+ * 为什么不用空行：Markdown 里连续多个空行渲染结果与一个空行完全相同，
+ * 都只是一个段落间隔，无法产生更大的间距。
  */
 
 .md-text.content > div.scene-break {
-  height: calc(var(--fs-content-base, 16px) * 1.8);
-  /* 抵消上下两个段落各自的 margin，使总间距恰好等于上面的 height */
-  margin: calc(var(--fs-content-base, 16px) * -1) 0;
-  padding: 0;
+  /* 短横线：宽度固定、水平居中 */
+  width: 3.5rem;
+  height: 0;
+  margin: 1.3em auto;
   border: 0;
-  background: none;
-  /* 纯占位元素：不参与选中复制，也不作为锚点 */
+  border-top: 1px solid var(--text-meta);
+  /* 主题自带 hr 只有 opacity .1，几乎看不见；这里保持清晰但克制 */
+  opacity: 1;
+  /* 纯装饰元素：不参与选中复制，不响应点击 */
   user-select: none;
   pointer-events: none;
 }
 
-/* 摘要/列表中不启用额外留白，保持紧凑 */
+/* 摘要/列表中不启用，保持紧凑 */
 .md-text.excerpt > div.scene-break {
   display: none;
 }
